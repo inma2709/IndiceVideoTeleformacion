@@ -2,6 +2,14 @@
   "name": "centro-recursos-mf0950-2",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview", "check": "astro check" },
-  "devDependencies": { "astro": "^5.0.0", "typescript": "^5.7.0" }
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "devDependencies": {
+    "astro": "^7.5.2",
+    "typescript": "^5.7.0"
+  }
 }

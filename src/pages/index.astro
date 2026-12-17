@@ -1,0 +1,1071 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrainingUnitCard from '../components/TrainingUnitCard.astro';
+
+import {
+  moduleData,
+  moduleMetrics,
+  trainingUnits
+} from '../data/module';
+
+const metrics = [
+  {
+    value: moduleMetrics.trainingUnits,
+    label: 'Unidades formativas'
+  },
+  {
+    value: moduleMetrics.activities,
+    label: 'Actividades'
+  },
+  {
+    value: moduleMetrics.selfAssessmentTests,
+    label: 'Test de autoevaluación'
+  },
+  {
+    value: moduleMetrics.finalTests,
+    label: 'Test finales'
+  }
+];
+
+const starterVideos = [
+  {
+    title: 'Cómo instalar Visual Studio Code',
+    description: 'Prepara tu entorno de trabajo.',
+    url: 'https://youtu.be/tj8rBNK61Ow'
+  },
+  {
+    title: 'Cómo enviar las actividades al campus',
+    description: 'Aprende a entregar tus ejercicios correctamente.',
+    url: 'https://youtu.be/DI8utxeK1c8'
+  },
+  {
+    title: 'Las etiquetas del head en HTML',
+    description: 'Comienza a crear tu primera página web.',
+    url: 'https://youtu.be/raPfeDb3x4A'
+  }
+];
+
+const steps = [
+  'Localiza tu actividad.',
+  'Visualiza el vídeo de apoyo.',
+  'Consulta el manual si tienes dudas.',
+  'Realiza la actividad.',
+  'Entrégala en el campus.'
+];
+---
+
+<BaseLayout
+  title="Centro de recursos · MF0950_2"
+  description="Vídeos y materiales de apoyo para aprender a crear páginas web."
+>
+
+  <!-- CABECERA DEL MÓDULO -->
+
+  <section class="hero" aria-labelledby="main-heading">
+
+    <div class="wrap">
+
+      <p class="hero-eyebrow">
+        {moduleData.certificate} · {moduleData.code}
+      </p>
+
+      <h1 id="main-heading">Centro de recursos</h1>
+
+      <p class="hero-subtitle">
+        {moduleData.title}
+      </p>
+
+      <p class="hero-description">
+        Vídeos, materiales de consulta y orientaciones
+        para realizar las actividades del campus.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- PRIMEROS PASOS -->
+
+  <section
+    class="starter-section"
+    aria-labelledby="starter-heading"
+  >
+
+    <div class="wrap">
+
+      <div class="starter-grid">
+
+        <!-- COLUMNA IZQUIERDA: INFOGRAFÍA -->
+
+        <figure class="intro-image">
+
+          <img
+            src="/intro.png"
+            alt="Guía de iniciación: ¿No sabes cómo empezar?"
+            fetchpriority="high"
+            decoding="async"
+          />
+
+        </figure>
+
+
+        <!-- COLUMNA DERECHA: VÍDEOS -->
+
+        <div class="starter-content">
+
+          <p class="section-label">
+            Primeros pasos
+          </p>
+
+          <h2 id="starter-heading">
+            ¿No sabes por dónde empezar?
+          </h2>
+
+          <p class="starter-description">
+            No te agobies intentando estudiar todo el manual.
+            Empieza con estos tres vídeos y aprende practicando
+            desde el primer día.
+          </p>
+
+          <div class="starter-videos">
+
+            {starterVideos.map((video, index) => (
+
+              <a
+                class="video-card"
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${video.title} (abre en otra pestaña)`}
+              >
+
+                <span
+                  class="video-icon"
+                  aria-hidden="true"
+                >
+                  ▶
+                </span>
+
+                <div class="video-content">
+
+                  <span class="video-label">
+                    Paso {index + 1}
+                  </span>
+
+                  <span class="video-title">
+                    {video.title}
+                  </span>
+
+                  <span class="video-description">
+                    {video.description}
+                  </span>
+
+                </div>
+
+                <span
+                  class="external-icon"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+
+              </a>
+
+            ))}
+
+          </div>
+
+          <div class="learning-tip">
+
+            <strong>Aprende practicando</strong>
+
+            <p>
+              Abre Visual Studio Code, sigue los vídeos
+              y realiza los ejercicios al mismo tiempo.
+              Consulta el manual cuando lo necesites.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <aside class="activity-guide wrap" aria-labelledby="activity-guide-heading">
+
+    <div class="activity-guide-copy">
+
+      <strong id="activity-guide-heading">
+        Antes de entregar una actividad
+      </strong>
+
+      <span>
+        Consulta este documento y revisa qué apartados tienes que presentar como mínimo. Si quieres presentarlos todos, no pasa nada.
+      </span>
+
+    </div>
+
+    <div class="activity-guide-actions">
+
+      <a
+        href="/seleccion-actividades-mf0950-2.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Ver documento <span aria-hidden="true">↗</span>
+      </a>
+
+      <a
+        href="/seleccion-actividades-mf0950-2.pdf"
+        download
+      >
+        Descargar PDF <span aria-hidden="true">↓</span>
+      </a>
+
+    </div>
+
+  </aside>
+
+
+  <!-- RECURSOS POR UNIDAD FORMATIVA -->
+
+  <section
+    class="wrap unit-section"
+    aria-labelledby="units-heading"
+  >
+
+    <header class="section-header">
+
+      <p class="section-label">
+        Itinerario de aprendizaje
+      </p>
+
+      <h2 id="units-heading">
+        Recursos por unidad formativa
+      </h2>
+
+      <p>
+        Selecciona la unidad didáctica que estás trabajando
+        para encontrar los vídeos y materiales de apoyo
+        correspondientes a sus actividades.
+      </p>
+
+    </header>
+
+
+    <!-- INDICADORES DEL MÓDULO -->
+
+    <dl class="stats" aria-label="Resumen del módulo">
+
+      {metrics.map((metric) => (
+
+        <div class="stat">
+
+          <dt>{metric.label}</dt>
+
+          <dd>{metric.value}</dd>
+
+        </div>
+
+      ))}
+
+    </dl>
+
+
+    <!-- UNIDADES FORMATIVAS -->
+
+    <div class="units-grid">
+
+      {trainingUnits.map((unit) => (
+
+        <TrainingUnitCard unit={unit} />
+
+      ))}
+
+    </div>
+
+
+    <!-- AVISO DEL CAMPUS -->
+
+    <aside class="notice">
+
+      <strong>Material complementario al campus</strong>
+
+      <p>
+        Este espacio reúne materiales de apoyo elaborados
+        por vuestra tutora para facilitar el aprendizaje.
+        No sustituye a los contenidos oficiales del campus.
+        Las actividades evaluables y los test deben
+        realizarse en la plataforma de formación.
+      </p>
+
+    </aside>
+
+  </section>
+
+
+  <!-- ORIENTACIONES DE TRABAJO -->
+
+  <section
+    class="wrap workflow-section"
+    aria-labelledby="workflow-heading"
+  >
+
+    <header class="section-header">
+
+      <p class="section-label">
+        Método de trabajo
+      </p>
+
+      <h2 id="workflow-heading">
+        Cómo utilizar estos recursos
+      </h2>
+
+    </header>
+
+    <ol class="workflow">
+
+      {steps.map((step, index) => (
+
+        <li>
+
+          <span
+            class="step-number"
+            aria-hidden="true"
+          >
+            {index + 1}
+          </span>
+
+          {step}
+
+        </li>
+
+      ))}
+
+    </ol>
+
+    <p class="test-reminder">
+      Recuerda realizar también los test de autoevaluación
+      y los test finales de cada unidad formativa.
+    </p>
+
+  </section>
+
+
+  <!-- FECHAS IMPORTANTES -->
+
+  <section
+    class="wrap dates-section"
+    aria-labelledby="dates-heading"
+  >
+
+    <div class="dates-card">
+
+      <header>
+
+        <p class="section-label">
+          Organiza tu tiempo
+        </p>
+
+        <h2 id="dates-heading">
+          Fechas importantes
+        </h2>
+
+      </header>
+
+      <div class="date-list">
+
+        <div class="date-item">
+
+          <strong>1, 2 y 3 de febrero de 2027</strong>
+
+          <p>
+            Repaso, resolución de dudas y recuperación
+            de actividades.
+          </p>
+
+        </div>
+
+        <div class="date-item exam-date">
+
+          <time datetime="2027-02-04">
+            4 de febrero de 2027
+          </time>
+
+          <p>Evaluación final del módulo.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ESTRUCTURA DEL MÓDULO -->
+
+  <section
+    class="wrap module-structure"
+    aria-labelledby="structure-heading"
+  >
+
+    <figure class="structure-image">
+
+      <img
+        src="/estructura-modulo.png"
+        alt="Resumen visual de la estructura del módulo MF0950_2, sus tres unidades formativas, actividades, test y fechas de evaluación"
+        loading="lazy"
+      />
+
+    </figure>
+
+    <div class="structure-copy">
+
+      <p class="section-label">Vista general</p>
+
+      <h2 id="structure-heading">
+        ¿Cuál es la estructura de este módulo?
+      </h2>
+
+      <p>
+        Aquí te dejo un resumen para que no te pierdas.
+      </p>
+
+    </div>
+
+  </section>
+
+</BaseLayout>
+
+
+<style>
+
+  /* ==============================
+     CABECERA DEL MÓDULO
+  ============================== */
+
+  .hero {
+    padding: 1.75rem 0;
+    background: var(--green-dark);
+    color: #ffffff;
+  }
+
+  .hero-eyebrow {
+    margin: 0 0 .5rem;
+    color: #e5d6ad;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  .hero-subtitle {
+    margin: .4rem 0 0;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .hero-description {
+    margin: .6rem 0 0;
+    color: #e4ebdd;
+    font-size: .95rem;
+  }
+
+
+  /* ==============================
+     ENCABEZADOS DE SECCIÓN
+  ============================== */
+
+  .section-label {
+    margin: 0 0 .35rem;
+    color: var(--ochre-dark);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+
+  .section-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .section-header h2,
+  .starter-content h2 {
+    margin: 0 0 .6rem;
+    color: var(--green-dark);
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    line-height: 1.3;
+  }
+
+  .section-header > p:not(.section-label) {
+    max-width: 800px;
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+
+  /* ==============================
+     PRIMEROS PASOS
+  ============================== */
+
+  .starter-section {
+    padding: 2rem 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .starter-grid {
+    display: grid;
+    grid-template-columns:
+      minmax(0, .9fr)
+      minmax(0, 1.1fr);
+
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .intro-image {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .intro-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 540px;
+    object-fit: contain;
+    border-radius: var(--radius);
+  }
+
+  .starter-content {
+    min-width: 0;
+  }
+
+  .starter-description {
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.6;
+  }
+
+  .starter-videos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .75rem;
+  }
+
+
+  /* ==============================
+     TARJETAS DE VÍDEOS
+  ============================== */
+
+  .video-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 1rem;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+
+    color: var(--green-dark);
+    text-decoration: none;
+  }
+
+  .video-card:hover {
+    background: var(--green-light);
+    border-color: var(--green);
+    color: var(--green-dark);
+  }
+
+  .video-card:focus-visible {
+    outline: 3px solid var(--ochre-dark);
+    outline-offset: 3px;
+  }
+
+  .video-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--green);
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: .95rem;
+  }
+
+  .video-content {
+    display: grid;
+    gap: .2rem;
+    min-width: 0;
+  }
+
+  .video-label {
+    color: var(--ochre-dark);
+    font-size: .7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .video-title {
+    color: var(--green-dark);
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .video-description {
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.4;
+  }
+
+  .external-icon {
+    color: var(--muted);
+  }
+
+
+  /* ==============================
+     CONSEJO DE APRENDIZAJE
+  ============================== */
+
+  .learning-tip {
+    margin-top: 1.25rem;
+    padding: .85rem 1rem;
+
+    background: var(--ochre-pale);
+    border-left: 3px solid var(--ochre);
+    border-radius: 0 var(--radius-small)
+      var(--radius-small) 0;
+  }
+
+  .learning-tip strong {
+    color: var(--ochre-dark);
+    font-size: .9rem;
+  }
+
+  .learning-tip p {
+    margin: .3rem 0 0;
+    color: var(--ink);
+    font-size: .85rem;
+    line-height: 1.5;
+  }
+
+
+  /* ==============================
+     INDICADORES DEL MÓDULO
+  ============================== */
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem;
+
+    margin: 0 0 1.5rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+
+    padding: .85rem .5rem;
+
+    background: var(--green-light);
+    border-radius: var(--radius-small);
+
+    text-align: center;
+  }
+
+  .stat dt {
+    color: var(--muted);
+    font-size: .8rem;
+  }
+
+  .stat dd {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+
+  /* ==============================
+     UNIDADES FORMATIVAS
+  ============================== */
+
+  .unit-section {
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+  }
+
+
+  /* ==============================
+     GUÍA DE APARTADOS DE ACTIVIDADES
+  ============================== */
+
+  .activity-guide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+    padding-block: .8rem;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .activity-guide-copy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .6rem;
+
+    font-size: .9rem;
+  }
+
+  .activity-guide-copy strong {
+    color: var(--terracotta);
+  }
+
+  .activity-guide-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: .5rem;
+  }
+
+  .activity-guide-actions a {
+    padding: .45rem .65rem;
+
+    border: 1px solid var(--ochre);
+    border-radius: 4px;
+
+    color: var(--brown);
+    font-size: .84rem;
+    text-decoration: none;
+  }
+
+  .activity-guide-actions a:first-child {
+    background: var(--ochre);
+    color: #ffffff;
+  }
+
+  .activity-guide-actions a:hover {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: #ffffff;
+  }
+
+  .units-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+
+  /* ==============================
+     AVISO DEL CAMPUS
+  ============================== */
+
+  .notice {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+
+    background: var(--ochre-pale);
+    border-left: 4px solid var(--ochre);
+    border-radius: 0 var(--radius-small)
+      var(--radius-small) 0;
+
+    color: var(--ink);
+    font-size: .85rem;
+  }
+
+  .notice strong {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--ochre-dark);
+  }
+
+  .notice p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+
+  /* ==============================
+     MÉTODO DE TRABAJO
+  ============================== */
+
+  .workflow-section {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .workflow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .75rem;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+  }
+
+  .workflow li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .65rem;
+
+    padding: 1rem;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+
+    color: var(--green-dark);
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  .step-number {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    background: var(--green-light);
+    border-radius: 50%;
+
+    color: var(--green-dark);
+    font-weight: 800;
+  }
+
+  .test-reminder {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+
+  /* ==============================
+     FECHAS IMPORTANTES
+  ============================== */
+
+  .dates-section {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+  }
+
+
+  /* ==============================
+     ESTRUCTURA DEL MÓDULO
+  ============================== */
+
+  .module-structure {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(220px, .55fr);
+    align-items: center;
+    gap: 2rem;
+
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+  }
+
+  .structure-image {
+    margin: 0;
+  }
+
+  .structure-image img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+  }
+
+  .structure-copy {
+    padding-left: 1.25rem;
+    border-left: 4px solid var(--terracotta);
+  }
+
+  .structure-copy h2 {
+    margin: 0 0 .6rem;
+  }
+
+  .structure-copy p:last-child {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .dates-card {
+    padding: 1.5rem;
+
+    background: var(--green-light);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .dates-card h2 {
+    margin: .3rem 0 1.25rem;
+    color: var(--green-dark);
+    font-size: 1.4rem;
+  }
+
+  .date-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .date-item {
+    padding-left: 1rem;
+    border-left: 3px solid var(--green);
+  }
+
+  .date-item time,
+  .date-item strong {
+    color: var(--green-dark);
+    font-weight: 800;
+  }
+
+  .date-item p {
+    margin: .3rem 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  .exam-date {
+    border-left-color: var(--ochre);
+  }
+
+
+  /* ==============================
+     TABLET
+  ============================== */
+
+  @media (max-width: 900px) {
+
+    .starter-grid {
+      gap: 1.25rem;
+    }
+
+    .units-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .workflow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+  }
+
+
+  /* ==============================
+     MÓVIL
+  ============================== */
+
+  @media (max-width: 700px) {
+
+    .hero {
+      padding: 1.5rem 0;
+    }
+
+    .activity-guide {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .starter-section {
+      padding: 1.5rem 0;
+    }
+
+    .starter-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .intro-image img {
+      max-height: none;
+    }
+
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat dd {
+      font-size: 1.5rem;
+    }
+
+    .video-card {
+      gap: .75rem;
+      padding: .85rem;
+    }
+
+    .video-icon {
+      width: 38px;
+      height: 38px;
+    }
+
+    .workflow {
+      grid-template-columns: 1fr;
+      gap: .5rem;
+    }
+
+    .workflow li {
+      flex-direction: row;
+      align-items: center;
+      padding: .75rem;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+    }
+
+    .date-list {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .module-structure {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .dates-card {
+      padding: 1.25rem;
+    }
+
+  }
+
+</style>

@@ -1,0 +1,467 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ResourceBlock from '../../components/ResourceBlock.astro';
+import UnitNavigation from '../../components/UnitNavigation.astro';
+
+import {
+  trainingUnits,
+  getUnit,
+  getDidacticUnit
+} from '../../data/module';
+
+export function getStaticPaths() {
+  return trainingUnits.flatMap((unit) =>
+    unit.units.map((ud) => ({
+      params: {
+        uf: unit.slug,
+        ud: ud.slug
+      }
+    }))
+  );
+}
+
+const { uf, ud } = Astro.params;
+
+const unit = getUnit(uf!);
+const didactic = getDidacticUnit(uf!, ud!);
+
+const position = unit.units.findIndex(
+  (item) => item.slug === ud
+);
+
+const previous = unit.units[position - 1];
+const next = unit.units[position + 1];
+
+const hasResources = didactic.resources.length > 0;
+const activityIndex = Array.from(
+  { length: didactic.activities },
+  (_, index) => {
+    const number = index + 1;
+    const resource = didactic.resources.find(
+      (block) => block.activities?.includes(number)
+    );
+    return { number, resource };
+  }
+);
+const indexedActivities = activityIndex.filter(
+  (activity) => activity.resource
+);
+---
+
+<BaseLayout
+  title={`${unit.code} · ${didactic.title}`}
+  description={`Vídeos y materiales de apoyo de ${didactic.title}. ${unit.code}.`}
+>
+
+  <div class="wrap didactic-page">
+
+    <!-- NAVEGACIÓN DE CONTEXTO -->
+
+    <Breadcrumbs
+      items={[
+        {
+          label: 'Inicio',
+          href: '/'
+        },
+        {
+          label: unit.code,
+          href: `/${unit.slug}/`
+        },
+        {
+          label: didactic.title
+        }
+      ]}
+    />
+
+
+    <!-- CABECERA DE LA UNIDAD DIDÁCTICA -->
+
+    <header
+      class="unit-header"
+      data-unit={unit.code}
+    >
+
+      <p class="unit-label">
+        {unit.code} · Unidad didáctica {position + 1}
+      </p>
+
+      <h1>{didactic.title}</h1>
+
+      <div class="unit-meta">
+
+        <span class="activity-count">
+          {didactic.activities}
+          {didactic.activities === 1
+            ? ' actividad evaluable'
+            : ' actividades evaluables'}
+        </span>
+
+      </div>
+
+      <p class="unit-description">
+        Consulta los vídeos y materiales de apoyo correspondientes
+        a las actividades de esta unidad didáctica.
+      </p>
+
+    </header>
+
+
+    <!-- RECURSOS DE LAS ACTIVIDADES -->
+
+    <section
+      class="resources-section"
+      aria-labelledby="resources-heading"
+    >
+
+      <header class="resources-header">
+
+        <h2 id="resources-heading">
+          Actividades y recursos
+        </h2>
+
+        <p>
+          Avanza siguiendo el orden de las actividades del campus.
+          Visualiza los vídeos y consulta el manual de apoyo
+          cuando lo necesites.
+        </p>
+
+      </header>
+
+      {indexedActivities.length > 0 && (
+        <nav class="activity-index" aria-label="Índice rápido de actividades">
+          <strong>Ir a la actividad:</strong>
+          <ul>
+            {indexedActivities.map(({ number, resource }) => (
+              <li><a href={`#${resource!.id}`}>Actividad {number}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
+      {hasResources ? (
+
+        <div class="resource-list">
+
+          {didactic.resources.map((block) => (
+            <ResourceBlock block={block} />
+          ))}
+
+        </div>
+
+      ) : (
+
+        <div class="empty-state">
+
+          <h3>Recursos en preparación</h3>
+
+          <p>
+            Todavía no hay materiales complementarios disponibles
+            para esta unidad didáctica.
+          </p>
+
+          <p>
+            Mientras tanto, puedes continuar trabajando con los
+            contenidos y las actividades del campus.
+          </p>
+
+        </div>
+
+      )}
+
+    </section>
+
+    <!-- RECORDATORIO -->
+
+    <aside class="campus-reminder">
+
+      <strong>Recuerda</strong>
+
+      <p>
+        Las actividades evaluables y el test de autoevaluación
+        deben realizarse en el campus.
+        Esta web únicamente reúne materiales de apoyo.
+      </p>
+
+    </aside>
+
+
+    <!-- NAVEGACIÓN ENTRE UNIDADES -->
+
+    <div class="unit-navigation">
+
+      <UnitNavigation
+        previous={
+          previous && {
+            href: `/${unit.slug}/${previous.slug}/`,
+            label: previous.title
+          }
+        }
+        next={
+          next && {
+            href: `/${unit.slug}/${next.slug}/`,
+            label: next.title
+          }
+        }
+      />
+
+    </div>
+
+  </div>
+
+</BaseLayout>
+
+
+<style>
+
+  /* ==============================
+     CONTENEDOR DE LA PÁGINA
+  ============================== */
+
+  .didactic-page {
+    max-width: 1000px;
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+  }
+
+
+  /* ==============================
+     CABECERA DE LA UNIDAD
+  ============================== */
+
+  .unit-header {
+    --unit-color: var(--green);
+    --unit-light: var(--green-light);
+
+    margin-top: 1rem;
+    padding: 1.5rem;
+
+    background: var(--unit-light);
+    border-left: 5px solid var(--unit-color);
+    border-radius: var(--radius);
+  }
+
+  .unit-header[data-unit="UF1302"] {
+    --unit-color: var(--uf1302-color);
+    --unit-light: var(--uf1302-light);
+  }
+
+  .unit-header[data-unit="UF1303"] {
+    --unit-color: var(--uf1303-color);
+    --unit-light: var(--uf1303-light);
+  }
+
+  .unit-header[data-unit="UF1304"] {
+    --unit-color: var(--uf1304-color);
+    --unit-light: var(--uf1304-light);
+  }
+
+  .unit-label {
+    margin: 0 0 .5rem;
+
+    color: var(--unit-color);
+
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .unit-header h1 {
+    margin: 0 0 .8rem;
+
+    color: var(--green-dark);
+
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    line-height: 1.25;
+  }
+
+  .unit-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  .activity-count {
+    display: inline-block;
+
+    padding: .3rem .7rem;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+
+    color: var(--unit-color);
+    font-size: .8rem;
+    font-weight: 700;
+  }
+
+  .unit-description {
+    max-width: 720px;
+    margin: .85rem 0 0;
+
+    color: var(--ink);
+    font-size: .95rem;
+  }
+
+
+  /* ==============================
+     RECURSOS
+  ============================== */
+
+  .resources-section {
+    margin-top: 2rem;
+  }
+
+  .resources-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .resources-header h2 {
+    margin: 0 0 .4rem;
+  }
+
+  .resources-header p {
+    max-width: 750px;
+    margin: 0;
+
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  .resource-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .activity-index {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    margin: 0 0 1.25rem;
+    padding: .85rem 1rem;
+    background: var(--cream);
+    border-left: 3px solid var(--terracotta);
+  }
+
+  .activity-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .activity-index a {
+    display: inline-block;
+    padding: .2rem .45rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--brown);
+    font-size: .82rem;
+  }
+
+
+  /* ==============================
+     UNIDADES SIN RECURSOS
+  ============================== */
+
+  .empty-state {
+    padding: 1.5rem;
+
+    background: var(--cream);
+    border: 1px dashed var(--ochre);
+    border-radius: var(--radius);
+  }
+
+  .empty-state h3 {
+    margin-bottom: .6rem;
+  }
+
+  .empty-state p {
+    margin: 0 0 .6rem;
+
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  .empty-state p:last-child {
+    margin-bottom: 0;
+  }
+
+
+  /* ==============================
+     RECORDATORIO DEL CAMPUS
+  ============================== */
+
+  .campus-reminder {
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+
+    background: var(--ochre-pale);
+    border-left: 4px solid var(--ochre);
+    border-radius: 0 var(--radius-small)
+      var(--radius-small) 0;
+
+    color: var(--ink);
+    font-size: .9rem;
+  }
+
+  .campus-reminder strong {
+    color: var(--ochre-dark);
+  }
+
+  .campus-reminder p {
+    margin: .3rem 0 0;
+  }
+
+
+  /* ==============================
+     NAVEGACIÓN ENTRE UNIDADES
+  ============================== */
+
+  .unit-navigation {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+
+    border-top: 1px solid var(--line);
+  }
+
+
+  /* ==============================
+     RESPONSIVE
+  ============================== */
+
+  @media (max-width: 600px) {
+
+    .didactic-page {
+      padding-top: .75rem;
+    }
+
+    .unit-header {
+      padding: 1.1rem;
+    }
+
+    .unit-description {
+      font-size: .9rem;
+    }
+
+    .resources-section {
+      margin-top: 1.5rem;
+    }
+
+    .resource-list {
+      gap: 1rem;
+    }
+
+    .campus-reminder {
+      padding: .85rem 1rem;
+    }
+
+  }
+
+</style>

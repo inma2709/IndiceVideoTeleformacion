@@ -1,0 +1,4 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "exclude": ["asistente-correccion-docente", "dist", "node_modules"]
+}

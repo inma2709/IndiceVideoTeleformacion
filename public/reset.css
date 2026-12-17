@@ -1,0 +1,29 @@
+/* Eliminamos los márgenes y rellenos predeterminados */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Unificamos el tamaño y grosor de los encabezados */
+h1, h2, h3, h4, h5, h6 {
+    font-size: 100%;
+    font-weight: normal;
+}
+
+/* Eliminamos los marcadores de las listas */
+ul, ol {
+    list-style: none;
+}
+
+/* Eliminamos los estilos predeterminados de los enlaces */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Unificamos los bordes de las tablas */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}

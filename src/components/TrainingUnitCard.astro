@@ -1,0 +1,361 @@
+
+---
+import type { TrainingUnit } from '../types/course';
+
+interface Props {
+  unit: TrainingUnit;
+}
+
+const { unit } = Astro.props;
+
+const totalActivities = unit.units.reduce(
+  (total, ud) => total + ud.activities,
+  0
+);
+
+const unitCount = unit.units.length;
+---
+
+<article class="training-card" data-unit={unit.code}>
+
+  <!-- CABECERA DE LA UNIDAD FORMATIVA -->
+
+  <header class="training-header">
+
+    <p class="training-code">
+      {unit.code} · {unit.hours} horas
+    </p>
+
+    <h3>{unit.title}</h3>
+
+    <p class="training-summary">
+      {unitCount} unidades didácticas
+      <span aria-hidden="true">·</span>
+      {totalActivities} actividades
+    </p>
+
+  </header>
+
+
+  <!-- LISTADO DE UNIDADES DIDÁCTICAS -->
+
+  <ul class="didactic-list">
+
+    {unit.units.map((ud, index) => (
+
+      <li>
+
+        <a
+          class="didactic-link"
+          href={`/${unit.slug}/${ud.slug}/`}
+        >
+
+          <span class="ud-number">
+            UD{index + 1}
+          </span>
+
+          <div class="ud-content">
+
+            <span class="ud-title">
+              {ud.title}
+            </span>
+
+            <span class="ud-meta">
+              {ud.activities} actividades
+            </span>
+
+          </div>
+
+          <svg
+            class="ud-arrow"
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+
+        </a>
+
+      </li>
+
+    ))}
+
+  </ul>
+
+
+  <!-- ACCESO AL ÍNDICE COMPLETO -->
+
+  <footer class="training-footer">
+
+    <a
+      class="unit-index"
+      href={`/${unit.slug}/`}
+    >
+      Ver índice de {unit.code}
+      <span aria-hidden="true">→</span>
+    </a>
+
+  </footer>
+
+</article>
+
+
+<style>
+
+  /* ==============================
+     TARJETA GENERAL
+  ============================== */
+
+  .training-card {
+    --unit-color: var(--terracotta);
+    --unit-light: var(--uf1302-light);
+
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+
+  /* ==============================
+     IDENTIDAD DE CADA UF
+  ============================== */
+
+  .training-card[data-unit="UF1302"] {
+    --unit-color: var(--uf1302-color);
+    --unit-light: var(--uf1302-light);
+  }
+
+  .training-card[data-unit="UF1303"] {
+    --unit-color: var(--uf1303-color);
+    --unit-light: var(--uf1303-light);
+  }
+
+  .training-card[data-unit="UF1304"] {
+    --unit-color: var(--uf1304-color);
+    --unit-light: var(--uf1304-light);
+  }
+
+
+  /* ==============================
+     CABECERA
+  ============================== */
+
+  .training-header {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+
+    padding: 1.25rem;
+
+    background: var(--unit-color);
+    color: #ffffff;
+  }
+
+  .training-code {
+    margin: 0;
+
+    color: #ffffff;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+
+  .training-header h3 {
+    margin: 0;
+
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .training-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+
+    margin: .25rem 0 0;
+    padding-top: .75rem;
+
+    border-top: 1px solid #ffffff35;
+
+    color: #ffffff;
+    font-size: .76rem;
+    line-height: 1.5;
+  }
+
+
+  /* ==============================
+     LISTADO DE UNIDADES
+  ============================== */
+
+  .didactic-list {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  .didactic-list li {
+    margin: 0;
+    padding: 0;
+
+    border-bottom: 1px solid var(--line);
+  }
+
+  .didactic-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .8rem;
+
+    min-height: 76px;
+    padding: 1rem;
+
+    color: var(--brown);
+    text-decoration: none;
+  }
+
+  .didactic-link:hover {
+    background: var(--unit-light);
+  }
+
+  .didactic-link:focus-visible {
+    outline: 2px solid var(--unit-color);
+    outline-offset: -3px;
+    background: var(--unit-light);
+  }
+
+
+  /* ==============================
+     IDENTIFICADOR DE LA UD
+  ============================== */
+
+  .ud-number {
+    display: grid;
+    place-items: center;
+
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: .3rem;
+
+    background: var(--unit-light);
+    border-radius: 7px;
+
+    color: var(--unit-color);
+    font-size: .75rem;
+    font-weight: 800;
+  }
+
+
+  /* ==============================
+     INFORMACIÓN DE LA UD
+  ============================== */
+
+  .ud-content {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+
+    min-width: 0;
+  }
+
+  .ud-title {
+    color: var(--brown);
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .ud-meta {
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.4;
+  }
+
+  .ud-arrow {
+    flex-shrink: 0;
+    color: var(--unit-color);
+  }
+
+
+  /* ==============================
+     PIE DE TARJETA
+  ============================== */
+
+  .training-footer {
+    margin-top: auto;
+    padding: .9rem 1rem;
+
+    background: var(--ivory);
+  }
+
+  .unit-index {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+
+    color: var(--unit-color);
+    font-size: .83rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .unit-index:hover {
+    text-decoration: underline;
+  }
+
+  .unit-index:focus-visible {
+    outline: 2px solid var(--unit-color);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+
+  /* ==============================
+     RESPONSIVE
+  ============================== */
+
+  @media (max-width: 600px) {
+
+    .training-header {
+      padding: 1.1rem;
+    }
+
+    .training-header h3 {
+      font-size: 1.1rem;
+    }
+
+    .didactic-link {
+      min-height: 72px;
+      padding: .85rem;
+      gap: .65rem;
+    }
+
+    .ud-title {
+      font-size: .9rem;
+    }
+
+  }
+
+</style>

@@ -1,0 +1,2 @@
+--- const { previous, next } = Astro.props as {previous?:{href:string;label:string},next?:{href:string;label:string}}; ---
+<nav class="unitnav" aria-label="Navegación entre unidades">{previous?<a href={previous.href}>← {previous.label}</a>:<span/>}{next&&<a href={next.href}>{next.label} →</a>}</nav><style>.unitnav{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem}.unitnav a{max-width:48%}</style>

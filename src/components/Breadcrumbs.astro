@@ -1,0 +1,2 @@
+--- const { items } = Astro.props as {items:{label:string;href?:string}[]}; ---
+<nav class="crumbs" aria-label="Migas de pan">{items.map((item,i)=><>{i>0&&<span aria-hidden="true">/</span>}{item.href?<a href={item.href}>{item.label}</a>:<span aria-current="page">{item.label}</span>}</>)}</nav><style>.crumbs{display:flex;flex-wrap:wrap;gap:.45rem;font-size:.9rem;margin:1.5rem 0;color:var(--muted)}.crumbs a{color:var(--green-dark)}</style>

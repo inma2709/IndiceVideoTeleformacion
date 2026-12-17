@@ -1,0 +1,2 @@
+--- import type { VideoResource as Video } from '../types/course'; const { video } = Astro.props as {video:Video}; ---
+<a href={video.url} target="_blank" rel="noreferrer">▶ {video.title} <span aria-hidden="true">↗</span></a>

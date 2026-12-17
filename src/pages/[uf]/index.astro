@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'; import Breadcrumbs from '../../components/Breadcrumbs.astro'; import DidacticUnitCard from '../../components/DidacticUnitCard.astro'; import { trainingUnits, getUnit } from '../../data/module';
+export function getStaticPaths(){return trainingUnits.map(unit=>({params:{uf:unit.slug}}));}
+const { uf }=Astro.params; const unit=getUnit(uf!);
+---
+<BaseLayout title={`${unit.code} · Recursos`}><div class="wrap"><Breadcrumbs items={[{label:'Inicio',href:'/'},{label:unit.code}]}/><section class:list={['intro',unit.accent]}><p class="eyebrow">{unit.code} · {unit.hours} horas</p><h1>{unit.title}</h1><p>Selecciona una unidad didáctica para acceder a sus recursos de apoyo.</p></section><div class="grid two units">{unit.units.map(ud=><DidacticUnitCard unit={ud} href={`/${unit.slug}/${ud.slug}/`}/>)}</div></div></BaseLayout>
+<style>.intro{padding:2rem;border-radius:var(--radius);background:var(--uf1302-light);border-left:5px solid var(--terracotta);margin-bottom:2rem}.intro.blue{background:var(--uf1302-light);border-color:var(--terracotta)}.intro.ochre{background:var(--uf1304-light);border-color:var(--orange)}.units{margin-top:1rem}</style>

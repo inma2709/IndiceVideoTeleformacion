@@ -1,0 +1,729 @@
+
+---
+import type { ResourceBlock as Block } from '../types/course';
+
+interface Props {
+  block: Block;
+}
+
+const { block } = Astro.props;
+
+const activities = block.activities ?? [];
+const videos = block.videos ?? [];
+const manuals = block.manuals ?? [];
+const downloads = block.downloads ?? [];
+const concepts = block.concepts ?? [];
+
+const activityLabel = activities.length
+  ? `${activities.length === 1 ? 'Actividad' : 'Actividades'} ${activities.join(', ')}`
+  : 'Bloque de apoyo';
+---
+
+<article
+  class="resource"
+  id={block.id}
+  aria-labelledby={`${block.id}-title`}
+>
+
+  <!-- CABECERA DE LA ACTIVIDAD -->
+
+  <header class="resource-header">
+
+    <div class="resource-top">
+
+      <span class="activity-label">
+        {activityLabel}
+      </span>
+
+      <a
+        class="anchor"
+        href={`#${block.id}`}
+        aria-label={`Enlace directo a ${block.title}`}
+        title="Enlace directo a esta actividad"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/>
+          <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+        </svg>
+      </a>
+
+    </div>
+
+    <h3 id={`${block.id}-title`}>
+      {block.title}
+    </h3>
+
+    {block.description && (
+      <p class="resource-description">
+        {block.description}
+      </p>
+    )}
+
+  </header>
+
+
+  <div class="resource-body">
+
+    <!-- VÍDEOS EXPLICATIVOS -->
+
+    {videos.length > 0 && (
+
+      <section
+        class="resource-section"
+        aria-labelledby={`${block.id}-videos`}
+      >
+
+        <h4
+          class="resource-label"
+          id={`${block.id}-videos`}
+        >
+          {videos.length === 1
+            ? 'Vídeo explicativo'
+            : 'Vídeos explicativos'}
+        </h4>
+
+        <ul class="resource-links">
+
+          {videos.map((video) => (
+
+            <li>
+
+              <a
+                class="resource-link video-link"
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${video.title} (abre en otra pestaña)`}
+              >
+
+                <span
+                  class="resource-icon video-icon"
+                  aria-hidden="true"
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </span>
+
+                <span class="link-content">
+
+                  <span class="link-title">
+                    {video.title}
+                  </span>
+
+                  <span class="link-description">
+                    Ver vídeo en YouTube
+                  </span>
+
+                </span>
+
+                <span
+                  class="external-icon"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+
+              </a>
+
+            </li>
+
+          ))}
+
+        </ul>
+
+      </section>
+
+    )}
+
+
+    <!-- MANUALES DE APOYO -->
+
+    {manuals.length > 0 && (
+
+      <section
+        class="resource-section"
+        aria-labelledby={`${block.id}-manuals`}
+      >
+
+        <h4
+          class="resource-label"
+          id={`${block.id}-manuals`}
+        >
+          Manual de apoyo
+        </h4>
+
+        <ul class="resource-links">
+
+          {manuals.map((manual) => (
+
+            <li>
+
+              <a
+                class="resource-link manual-link"
+                href={manual.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${manual.title} (abre en otra pestaña)`}
+              >
+
+                <span
+                  class="resource-icon manual-icon"
+                  aria-hidden="true"
+                >
+
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 7v14"/>
+                    <path d="M3 18V5a1 1 0 0 1 1-1h3a5 5 0 0 1 5 5 5 5 0 0 1 5-5h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1z"/>
+                  </svg>
+
+                </span>
+
+                <span class="link-content">
+
+                  <span class="link-title">
+                    {manual.title}
+                  </span>
+
+                  <span class="link-description">
+                    Consultar material de apoyo
+                  </span>
+
+                </span>
+
+                <span
+                  class="external-icon"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+
+              </a>
+
+            </li>
+
+          ))}
+
+        </ul>
+
+      </section>
+
+    )}
+
+
+    <!-- MATERIAL DESCARGABLE -->
+
+    {downloads.length > 0 && (
+
+      <section
+        class="resource-section"
+        aria-labelledby={`${block.id}-downloads`}
+      >
+
+        <h4
+          class="resource-label"
+          id={`${block.id}-downloads`}
+        >
+          Material descargable
+        </h4>
+
+        <ul class="resource-links">
+
+          {downloads.map((download) => (
+
+            <li>
+
+              <a
+                class="resource-link download-link"
+                href={download.url}
+                download
+              >
+
+                <span
+                  class="resource-icon download-icon"
+                  aria-hidden="true"
+                >
+                  ↓
+                </span>
+
+                <span class="link-content">
+
+                  <span class="link-title">
+                    {download.title}
+                  </span>
+
+                  <span class="link-description">
+                    Descargar, completar y subir al campus
+                  </span>
+
+                </span>
+
+                <span
+                  class="external-icon"
+                  aria-hidden="true"
+                >
+                  ↓
+                </span>
+
+              </a>
+
+            </li>
+
+          ))}
+
+        </ul>
+
+      </section>
+
+    )}
+
+
+    <!-- CONCEPTOS CLAVE -->
+
+    {concepts.length > 0 && (
+
+      <section
+        class="concepts-section"
+        aria-labelledby={`${block.id}-concepts`}
+      >
+
+        <h4 id={`${block.id}-concepts`}>
+          Conceptos clave
+        </h4>
+
+        <ul class="concepts-list">
+
+          {concepts.map((concept) => (
+            <li>{concept}</li>
+          ))}
+
+        </ul>
+
+      </section>
+
+    )}
+
+
+    <!-- ORIENTACIONES DE LA TUTORA -->
+
+    {block.tutorNote && (
+
+      <aside class="tutor-note">
+
+        <strong>Orientación de la tutora</strong>
+
+        <p>{block.tutorNote}</p>
+
+      </aside>
+
+    )}
+
+
+    <!-- AVISOS IMPORTANTES -->
+
+    {block.warning && (
+
+      <aside class="warning">
+
+        <strong>Aviso importante</strong>
+
+        <p>{block.warning}</p>
+
+      </aside>
+
+    )}
+
+  </div>
+
+</article>
+
+
+<style>
+
+  /* ==============================
+     CONTENEDOR PRINCIPAL
+  ============================== */
+
+  .resource {
+    min-width: 0;
+    overflow: hidden;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+
+    scroll-margin-top: 6rem;
+  }
+
+  .resource:target {
+    border-color: var(--green);
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+
+
+  /* ==============================
+     CABECERA
+  ============================== */
+
+  .resource-header {
+    padding: 1.25rem 1.5rem;
+
+    background: var(--green-light);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .resource-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin-bottom: .5rem;
+  }
+
+  .activity-label {
+    color: var(--green-dark);
+
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .anchor {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+
+    border-radius: var(--radius-small);
+
+    color: var(--green-dark);
+    text-decoration: none;
+  }
+
+  .anchor:hover {
+    background: var(--surface);
+    color: var(--green-dark);
+  }
+
+  .resource-header h3 {
+    margin: 0;
+
+    color: var(--green-dark);
+
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    line-height: 1.35;
+  }
+
+  .resource-description {
+    max-width: 780px;
+    margin: .6rem 0 0;
+
+    color: var(--ink);
+    font-size: .95rem;
+  }
+
+
+  /* ==============================
+     CUERPO DE LA ACTIVIDAD
+  ============================== */
+
+  .resource-body {
+    display: grid;
+    gap: 1.5rem;
+
+    padding: 1.5rem;
+  }
+
+  .resource-label {
+    margin: 0 0 .65rem;
+
+    color: var(--muted);
+
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  .resource-links {
+    display: grid;
+    gap: .6rem;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+  }
+
+
+  /* ==============================
+     ENLACES A LOS RECURSOS
+  ============================== */
+
+  .resource-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .9rem;
+
+    min-height: 72px;
+    padding: .8rem 1rem;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+
+    color: var(--green-dark);
+    text-decoration: none;
+  }
+
+  .video-link {
+    background: #FCF4EA;
+  }
+
+  .video-link:hover {
+    background: var(--green-light);
+    border-color: var(--green);
+    color: var(--green-dark);
+  }
+
+  .manual-link {
+    background: var(--surface);
+  }
+
+  .download-link {
+    background: var(--ochre-pale);
+    border-color: var(--ochre);
+  }
+
+  .download-link:hover {
+    background: #F8E5C4;
+    border-color: var(--terracotta);
+    color: var(--brown);
+  }
+
+  .manual-link:hover {
+    background: var(--cream);
+    border-color: var(--ochre);
+    color: var(--green-dark);
+  }
+
+  .resource-link:focus-visible {
+    outline: 2px solid var(--ochre-dark);
+    outline-offset: 3px;
+  }
+
+
+  /* ==============================
+     ICONOS
+  ============================== */
+
+  .resource-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: var(--radius-small);
+  }
+
+  .video-icon {
+    background: var(--green);
+    color: #ffffff;
+  }
+
+  .manual-icon {
+    background: var(--ochre-pale);
+    color: var(--ochre-dark);
+  }
+
+  .download-icon {
+    background: var(--ochre);
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .external-icon {
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+
+  /* ==============================
+     TEXTOS DE LOS ENLACES
+  ============================== */
+
+  .link-content {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+
+    min-width: 0;
+  }
+
+  .link-title {
+    color: var(--green-dark);
+
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+  }
+
+  .link-description {
+    color: var(--muted);
+
+    font-size: .8rem;
+    font-weight: 400;
+  }
+
+
+  /* ==============================
+     CONCEPTOS CLAVE
+  ============================== */
+
+  .concepts-section {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .concepts-section h4 {
+    margin: 0 0 .65rem;
+
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 600;
+  }
+
+  .concepts-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  .concepts-list li {
+    padding: .3rem .65rem;
+
+    background: var(--cream);
+    border-radius: 5px;
+
+    color: var(--ink);
+    font-size: .85rem;
+  }
+
+
+  /* ==============================
+     ORIENTACIONES Y AVISOS
+  ============================== */
+
+  .tutor-note,
+  .warning {
+    padding: 1rem 1.15rem;
+
+    border-radius: 0 var(--radius-small)
+      var(--radius-small) 0;
+
+    font-size: .9rem;
+  }
+
+  .tutor-note {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+  }
+
+  .warning {
+    background: var(--ochre-pale);
+    border-left: 4px solid var(--ochre);
+  }
+
+  .tutor-note strong {
+    color: var(--green-dark);
+  }
+
+  .warning strong {
+    color: var(--ochre-dark);
+  }
+
+  .tutor-note p,
+  .warning p {
+    margin: .35rem 0 0;
+    white-space: pre-line;
+  }
+
+
+  /* ==============================
+     RESPONSIVE
+  ============================== */
+
+  @media (max-width: 600px) {
+
+    .resource {
+      scroll-margin-top: 1rem;
+    }
+
+    .resource-header {
+      padding: 1rem;
+    }
+
+    .resource-body {
+      gap: 1.25rem;
+      padding: 1rem;
+    }
+
+    .resource-link {
+      gap: .7rem;
+      padding: .75rem;
+    }
+
+    .resource-icon {
+      width: 38px;
+      height: 38px;
+    }
+
+    .link-title {
+      font-size: .9rem;
+    }
+
+    .link-description {
+      font-size: .75rem;
+    }
+
+  }
+
+</style>

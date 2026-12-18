@@ -1,4 +1,3 @@
-
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrainingUnitCard from '../components/TrainingUnitCard.astro';
@@ -441,6 +440,41 @@ const steps = [
 
     </div>
 
+  </section>
+
+  <!-- MANUALES DE APOYO -->
+  <section class="wrap support-section" aria-labelledby="support-heading">
+    <header class="section-header">
+      <p class="section-label">Material complementario</p>
+      <h2 id="support-heading">Manuales de apoyo</h2>
+      <p>Consulta estos recursos para resolver dudas, reforzar lo aprendido
+        y practicar a tu ritmo. No sustituyen al material oficial del campus.</p>
+    </header>
+
+    <div class="support-grid">
+      <article class="support-card">
+        <p class="section-label">HTML y CSS</p>
+        <h3>Diseño y creación de páginas web</h3>
+        <p>Refuerza los fundamentos de CSS y practica la creación de páginas web completas.</p>
+        <a href="https://cssesencial.vercel.app/" target="_blank" rel="noopener noreferrer">
+          CSS esencial <span aria-hidden="true">↗</span>
+          <span class="support-sr-only"> (abre en otra pestaña)</span>
+        </a>
+        <a href="https://resumen-rho.vercel.app/" target="_blank" rel="noopener noreferrer">
+         Manual de HTML <span aria-hidden="true">↗</span>
+          <span class="support-sr-only"> (abre en otra pestaña)</span>
+        </a>
+      </article>
+      <article class="support-card">
+        <p class="section-label">UF1843</p>
+        <h3>Usabilidad y accesibilidad web</h3>
+        <p>Refuerza los conceptos de experiencia de usuario, usabilidad y accesibilidad web.</p>
+        <a href="https://uf1843uxyaccesibilidad.vercel.app/" target="_blank" rel="noopener noreferrer">
+          Manual de UX y accesibilidad <span aria-hidden="true">↗</span>
+          <span class="support-sr-only"> (abre en otra pestaña)</span>
+        </a>
+      </article>
+    </div>
   </section>
 
 </BaseLayout>
@@ -1066,6 +1100,68 @@ const steps = [
       padding: 1.25rem;
     }
 
+  }
+
+
+  /* MANUALES DE APOYO */
+  .support-section {
+    padding-block: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .support-card {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--green);
+    border-radius: var(--radius-small);
+  }
+  .support-card h3 {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: 1.15rem;
+  }
+  .support-card p { margin: 0; }
+  .support-card p:not(.section-label) {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+  .support-card a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .75rem;
+    color: var(--green-dark);
+    background: var(--green-light);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .support-card a:hover { text-decoration: underline; border-color: var(--green); }
+  .support-card a:focus-visible { outline: 3px solid var(--ochre-dark); outline-offset: 3px; }
+  .support-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 700px) {
+    .support-grid { grid-template-columns: 1fr; }
   }
 
 </style>
